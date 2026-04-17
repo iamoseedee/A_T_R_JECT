@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Practice Space | Act ≡ Think ≡ Reflect</title>
+    <meta
+      name="description"
+      content="A personal practice space for logging actions, thoughts, reflections, and patterns."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-page="dashboard">
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="./index.html" aria-label="Act Think Reflect home">
+          <span class="brand-mark">Act ≡ Think ≡ Reflect</span>
+        </a>
+        <button
+          class="auth-trigger"
+          id="auth-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="auth-modal"
+        >
+          Log In / Sign Up
+        </button>
+      </header>
+
+      <main>
+        <section class="section dashboard-section is-hidden" id="dashboard-section">
+          <div class="dashboard-layout">
+            <div class="dashboard-card dashboard-welcome">
+              <p class="eyebrow">Current space</p>
+              <h3 id="dashboard-heading">A place to begin gently</h3>
+              <p id="dashboard-subtext">
+                Save one honest entry at a time and let the patterns build from
+                there.
+              </p>
+              <div class="dashboard-stats">
+                <div class="stat">
+                  <span class="stat-label">Entries</span>
+                  <strong id="stat-total">0</strong>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Act</span>
+                  <strong id="stat-act">0</strong>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Think</span>
+                  <strong id="stat-think">0</strong>
+                </div>
+                <div class="stat">
+                  <span class="stat-label">Reflect</span>
+                  <strong id="stat-reflect">0</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="dashboard-card log-form-card">
+              <p class="eyebrow">Guided log</p>
+              <h3 id="guided-log-title">Record one practice</h3>
+              <p class="guided-log-copy" id="guided-log-copy">
+                Start with one small action or one honest observation.
+              </p>
+              <form class="log-form" id="log-form">
+                <label class="field">
+                  <span>Pillar</span>
+                  <select id="log-pillar" name="pillar">
+                    <option value="act">Act</option>
+                    <option value="think">Think</option>
+                    <option value="reflect">Reflect</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span id="log-entry-label">What did you try or notice?</span>
+                  <textarea
+                    id="log-entry"
+                    name="entry"
+                    rows="4"
+                    placeholder="I paused before answering and noticed the pressure ease up."
+                    required
+                  ></textarea>
+                </label>
+
+                <label class="field">
+                  <span id="log-shift-label">Shift observed</span>
+                  <input
+                    id="log-shift"
+                    name="shift"
+                    type="text"
+                    placeholder="More clarity, less urgency"
+                    required
+                  />
+                </label>
+
+                <div class="prompt-guide">
+                  <p class="prompt-guide-label">Reflection prompt</p>
+                  <p id="log-prompt-text">
+                    What shifted after you acted, even slightly?
+                  </p>
+                </div>
+
+                <p class="log-feedback" id="log-feedback" aria-live="polite"></p>
+                <button class="button button-primary auth-submit" type="submit">
+                  Save reflection
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="dashboard-card logbook-card">
+            <div class="logbook-header">
+              <div>
+                <p class="eyebrow">Logbook</p>
+                <h3>Recent entries</h3>
+              </div>
+              <button class="button button-secondary clear-log-button" id="clear-log-button" type="button">
+                Clear local log
+              </button>
+            </div>
+            <div class="empty-log" id="empty-log">
+              Your saved entries will appear here once you start logging them.
+            </div>
+            <div class="log-list" id="log-list"></div>
+          </div>
+
+          <div class="dashboard-card pattern-card">
+            <div class="logbook-header">
+              <div>
+                <p class="eyebrow">Pattern view</p>
+                <h3>What your recent entries suggest</h3>
+              </div>
+            </div>
+            <div class="pattern-grid">
+              <div class="pattern-block">
+                <span class="stat-label">Most active pillar</span>
+                <strong id="pattern-pillar">None yet</strong>
+              </div>
+              <div class="pattern-block">
+                <span class="stat-label">Recent direction</span>
+                <strong id="pattern-shift">Still unfolding</strong>
+              </div>
+            </div>
+            <p class="pattern-copy" id="pattern-copy">
+              As entries build up, this area will reflect the themes you return to most often.
+            </p>
+          </div>
+        </section>
+
+        <section class="section dashboard-empty" id="dashboard-empty">
+          <div class="dashboard-card">
+            <p class="eyebrow">Next step</p>
+            <h3>Your practice space is ready</h3>
+            <p>
+              Your dashboard is separate from the landing page now, so this is
+              where logging, pattern noticing, and your saved reflections live.
+            </p>
+            <button class="button button-primary" id="dashboard-auth-cta" type="button">
+              Log In / Sign Up
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div
+      class="modal-backdrop is-hidden"
+      id="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-title"
+    >
+      <div class="auth-modal-card">
+        <button class="modal-close" id="auth-close" type="button" aria-label="Close">
+          ×
+        </button>
+        <p class="eyebrow">Personal practice space</p>
+        <h2 id="auth-title">Log in or create an account</h2>
+        <p class="auth-copy">
+          This early version stores your profile only in this browser so you can
+          try the experience as if it were your own space.
+        </p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button class="auth-tab is-active" data-mode="login" type="button">
+            Log In
+          </button>
+          <button class="auth-tab" data-mode="signup" type="button">
+            Sign Up
+          </button>
+        </div>
+
+        <form class="auth-form" id="auth-form">
+          <label class="field" id="name-field" hidden>
+            <span>Name</span>
+            <input
+              id="auth-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Osee"
+            />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              required
+            />
+          </label>
+
+          <p class="auth-note" id="auth-note">
+            Log in with an email and password you already saved in this browser.
+          </p>
+          <p class="auth-feedback" id="auth-feedback" aria-live="polite"></p>
+
+          <button class="button button-primary auth-submit" id="auth-submit" type="submit">
+            Log In
+          </button>
+        </form>
+        <p class="auth-jump">
+          Need the overview first?
+          <a href="./index.html">Return to the landing page</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

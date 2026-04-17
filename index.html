@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Act ≡ Think ≡ Reflect</title>
+    <meta
+      name="description"
+      content="A calm place to practice change through action, thought, and reflection."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="#hero" aria-label="Act Think Reflect home">
+          <span class="brand-mark">Act ≡ Think ≡ Reflect</span>
+        </a>
+        <button
+          class="auth-trigger"
+          id="auth-trigger"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="auth-modal"
+        >
+          Log In / Sign Up
+        </button>
+      </header>
+
+      <main>
+        <section class="hero section" id="hero">
+          <div class="hero-copy">
+            <h1>Act <span>≡</span> Think <span>≡</span> Reflect</h1>
+            <p class="tagline">Count the decisions you make count.</p>
+            <p class="hero-text">
+              A calm place to experiment with action, thinking, and reflection,
+              noticing how each one shapes your well-being over time.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="./dashboard.html"
+                >Begin your practice</a
+              >
+              <a class="button button-secondary" href="#pillars"
+                >Explore the pillars</a
+              >
+            </div>
+          </div>
+
+          <div class="hero-diagram" aria-label="Relationship between the three pillars">
+            <div class="diagram">
+              <div class="typographic-mark" aria-hidden="true">
+                <div class="mark-line mark-line-top">
+                  <span class="mark-word mark-act">Act</span>
+                  <span class="mark-operator">&lt;=&gt;</span>
+                  <span class="mark-word mark-think">Think</span>
+                </div>
+                <div class="mark-line mark-line-bottom">
+                  <span class="mark-operator mark-operator-left">&lt;=&gt;</span>
+                  <span class="mark-word mark-reflect">Reflect</span>
+                  <span class="mark-operator mark-operator-right">&lt;=&gt;</span>
+                </div>
+              </div>
+              <div class="diagram-summary">
+                <button class="summary-pill is-active" data-pillar="act" type="button">
+                  <strong>Act</strong>
+                  <span>Grounded choices and experiments</span>
+                </button>
+                <button class="summary-pill" data-pillar="think" type="button">
+                  <strong>Think</strong>
+                  <span>Perspective, context, and reframing</span>
+                </button>
+                <button class="summary-pill" data-pillar="reflect" type="button">
+                  <strong>Reflect</strong>
+                  <span>Observation, pattern, and follow-through</span>
+                </button>
+              </div>
+              <div class="diagram-blurb" id="diagram-caption">
+                Start anywhere. Each choice influences the others, and reflection
+                helps you notice what is changing.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="pillars">
+          <div class="section-heading">
+            <h2>The pillars work together</h2>
+            <p>
+              These are not separate tracks. They are three, connected ways of
+              approaching change with more intention.
+            </p>
+          </div>
+
+          <div class="pillar-grid">
+            <article class="pillar-card pillar-card-act" data-card="act">
+              <p class="pillar-kicker">Act</p>
+              <h3>Try something grounded.</h3>
+              <p>
+                Use small behavior experiments, coping tools, and routines you
+                can actually practice in daily life.
+              </p>
+              <ul>
+                <li>Take one stabilizing action</li>
+                <li>Practice a coping tool</li>
+                <li>Choose a next step you can repeat</li>
+              </ul>
+            </article>
+
+            <article class="pillar-card pillar-card-think" data-card="think">
+              <p class="pillar-kicker">Think</p>
+              <h3>Examine the frame.</h3>
+              <p>
+                Notice beliefs, assumptions, and social context without rushing
+                to judge yourself for having them.
+              </p>
+              <ul>
+                <li>Question a default interpretation</li>
+                <li>Name external pressures and supports</li>
+                <li>Try a gentler perspective</li>
+              </ul>
+            </article>
+
+            <article class="pillar-card pillar-card-reflect" data-card="reflect">
+              <p class="pillar-kicker">Reflect</p>
+              <h3>Notice the pattern.</h3>
+              <p>
+                Track what helped, what did not, and what changed so growth can
+                become visible over time.
+              </p>
+              <ul>
+                <li>Log one observation honestly</li>
+                <li>Notice shifts without grading them</li>
+                <li>Return with more clarity tomorrow</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section practice-section" id="practice">
+          <div class="section-heading">
+            <h2>What the experience could feel like</h2>
+            <p>
+              This early version introduces the rhythm of the product: choose a
+              pillar, try a practice, and record what you noticed.
+            </p>
+          </div>
+
+          <div class="practice-layout">
+            <aside class="practice-selector" aria-label="Choose a pillar">
+              <button class="selector-chip is-active" data-pillar="act" type="button">
+                Act
+              </button>
+              <button class="selector-chip" data-pillar="think" type="button">
+                Think
+              </button>
+              <button class="selector-chip" data-pillar="reflect" type="button">
+                Reflect
+              </button>
+            </aside>
+
+            <div class="practice-panel" id="practice-panel">
+              <div class="panel-header">
+                <p class="panel-label">Current focus</p>
+                <h3 id="panel-title">Act with intention</h3>
+              </div>
+              <p id="panel-description">
+                Begin with one grounded choice you can follow through on today.
+              </p>
+              <div class="practice-prompts">
+                <div class="prompt-card">
+                  <p class="prompt-label">Experiment</p>
+                  <p id="panel-experiment">
+                    Try a five-minute regulation or reset routine before making
+                    your next important decision.
+                  </p>
+                </div>
+                <div class="prompt-card">
+                  <p class="prompt-label">Reflection</p>
+                  <p id="panel-reflection">
+                    What shifted after you acted, even slightly?
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="tracker-preview" id="reflect">
+              <div class="tracker-card">
+                <p class="tracker-label">Daily reflection</p>
+                <h3>Notice what changed</h3>
+                <div class="tracker-row">
+                  <span>Action tried</span>
+                  <strong>Box breathing before a hard conversation</strong>
+                </div>
+                <div class="tracker-row">
+                  <span>Thought noticed</span>
+                  <strong>"I have to get this exactly right."</strong>
+                </div>
+                <div class="tracker-row">
+                  <span>Shift observed</span>
+                  <strong>Less pressure, more steadiness</strong>
+                </div>
+              </div>
+              <div class="tracker-note">
+                Reflection is a practice of noticing, not a pass-or-fail score.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section closing-section">
+          <div class="closing-card">
+            <p class="eyebrow">Practice change gently</p>
+            <h2>Small decisions shape one another.</h2>
+            <p>
+              Action, thought, and reflection do not move in a straight line.
+              This space is here to help people notice their relationship with
+              care.
+            </p>
+            <a class="button button-primary" href="#hero">Return to the top</a>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div
+      class="modal-backdrop is-hidden"
+      id="auth-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-title"
+    >
+      <div class="auth-modal-card">
+        <button class="modal-close" id="auth-close" type="button" aria-label="Close">
+          ×
+        </button>
+        <p class="eyebrow">Personal practice space</p>
+        <h2 id="auth-title">Log in or create an account</h2>
+        <p class="auth-copy">
+          This early version stores your profile only in this browser so you can
+          try the experience as if it were your own space.
+        </p>
+
+        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+          <button class="auth-tab is-active" data-mode="login" type="button">
+            Log In
+          </button>
+          <button class="auth-tab" data-mode="signup" type="button">
+            Sign Up
+          </button>
+        </div>
+
+        <form class="auth-form" id="auth-form">
+          <label class="field" id="name-field" hidden>
+            <span>Name</span>
+            <input
+              id="auth-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Osee"
+            />
+          </label>
+
+          <label class="field">
+            <span>Email</span>
+            <input
+              id="auth-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input
+              id="auth-password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="••••••••"
+              required
+            />
+          </label>
+
+          <p class="auth-note" id="auth-note">
+            Log in with an email and password you already saved in this browser.
+          </p>
+          <p class="auth-feedback" id="auth-feedback" aria-live="polite"></p>
+
+          <button class="button button-primary auth-submit" id="auth-submit" type="submit">
+            Log In
+          </button>
+        </form>
+        <p class="auth-jump">
+          Already know where you're headed?
+          <a href="./dashboard.html">Go to your practice space</a>
+        </p>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
